@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemePicker from '../components/settings/ThemePicker.astro';
 import { getEntry, render } from 'astro:content';
 
 const about = await getEntry('pages', 'about');
@@ -27,6 +28,7 @@ const { Content } = await render(about);
         <div class="prose-flow">
           <Content />
         </div>
+        <ThemePicker />
       </div>
     </div>
   </article>

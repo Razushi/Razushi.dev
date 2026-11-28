@@ -1,0 +1,45 @@
+/* Endfield theme for the current site markup: points the site's tokens (tokens.css) at the Endfield library
+   (endfield/endfield.css, --ef-*). Vestige is untouched; this only applies with data-skin="endfield".
+   Modes: "both" is the library's one appearance. "dark" and "light" are placeholders until they get real colours. */
+html[data-skin="endfield"] {
+  --font-ui: var(--ef-font-sans);
+  --font-body: var(--ef-font-sans);
+  --font-display: var(--ef-font-sans);
+  --font-table: var(--ef-font-sans);
+  --font-mono: var(--ef-font-mono);
+  --font-mono-italic: var(--ef-font-mono-italic);
+
+  --surface-base: var(--ef-color-ground);
+  --surface-alt: var(--ef-color-modal);
+  --surface-raised: color-mix(in srgb, var(--ef-color-ground), var(--ef-color-on-ground) 6%);
+  --surface-highlight: color-mix(in srgb, var(--ef-color-ground), var(--ef-color-on-ground) 12%);
+  --surface-sidebar: var(--surface-raised);
+  --surface-sidebar-highlight: var(--surface-highlight);
+
+  --text-primary: var(--ef-color-on-ground);
+  --text-secondary: var(--ef-color-on-ground-muted);
+  --text-muted: var(--ef-color-on-ground-muted);
+  --text-accent: var(--ef-color-on-ground); /* no yellow text (library rule 2); accents are marks only */
+  --text-link: var(--ef-color-hue-blue);
+
+  --border-subtle: color-mix(in srgb, var(--ef-color-on-ground) 8%, transparent);
+  --border-default: color-mix(in srgb, var(--ef-color-on-ground) 14%, transparent);
+  --border-strong: color-mix(in srgb, var(--ef-color-on-ground) 24%, transparent);
+  --border-accent: var(--ef-color-accent);
+  --accent-primary: var(--ef-color-accent);
+  --accent-warning: var(--ef-color-hue-orange);
+  --accent-danger: var(--ef-color-hue-red);
+  --accent-success: var(--ef-color-hue-green);
+
+  --code-bg: var(--ef-color-code-bg);
+  --code-text: var(--ef-color-code-text);
+  --code-comment: var(--ef-color-code-comment);
+  --code-border: var(--ef-color-code-band);
+}
+
+/* Light (placeholder): the ground becomes Endfield's light panel. */
+html[data-skin="endfield"][data-theme="light"] {
+  --ef-color-ground: var(--ef-color-panel);
+  --ef-color-on-ground: var(--ef-color-on-panel);
+  --ef-color-on-ground-muted: var(--ef-color-on-panel-muted);
+}

@@ -5,6 +5,8 @@ import '../styles/layout.css';
 import '../styles/components.css';
 import '../styles/prose.css';
 import '../styles/utilities.css';
+import '../styles/endfield/endfield.css';
+import '../styles/endfield-skin.css';
 
 import Header from '../components/layout/Header.astro';
 import CustomCursor from '../components/layout/CustomCursor.svelte';
@@ -47,11 +49,15 @@ const shouldAnimatePageEnter = !isHomePage;
     <script is:inline>
       (function () {
         try {
+          // Theme (skin): vestige | endfield. Mode (data-theme): dark (no attribute) | light | both.
+          // Vestige has no "both"; it falls back to dark. Picked on /About and the header button; kept in localStorage.
+          var html = document.documentElement;
+          var skin = localStorage.getItem('skin') === 'endfield' ? 'endfield' : 'vestige';
           var stored = localStorage.getItem('theme');
-          var preferLight = !stored && window.matchMedia('(prefers-color-scheme: light)').matches;
-          if (stored === 'light' || preferLight) {
-            document.documentElement.setAttribute('data-theme', 'light');
-          }
+          var mode = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          if (mode === 'both' && skin === 'vestige') mode = 'dark';
+          html.setAttribute('data-skin', skin);
+          if (mode !== 'dark') html.setAttribute('data-theme', mode);
         } catch (e) {}
       })();
     </script>

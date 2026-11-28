@@ -12,7 +12,8 @@
     "build": "astro build",
     "verify": "pnpm check && pnpm build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "sync:endfield": "node scripts/sync-endfield.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
