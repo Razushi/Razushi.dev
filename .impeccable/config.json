@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-06T16:26:26.355Z",
+        "reason": "User's chosen font: endfield-theming-design-doc AGENTS.md rule 8 (2026-12-05), Geist for everything"
+      }
+    ]
+  }
+}

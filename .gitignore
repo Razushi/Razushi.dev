@@ -32,3 +32,6 @@ result
 
 # local claude code config
 .claude/settings.local.json
+
+# impeccable design hook cache
+.impeccable/hook.cache.json
