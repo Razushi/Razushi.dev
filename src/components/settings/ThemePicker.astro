@@ -1,0 +1,69 @@
+---
+// Theme picker: Vestige or Endfield. Native radio buttons, so keyboard and screen readers work with no extra code.
+// Saved in localStorage ('skin'); BaseLayout's head script applies it before the page draws.
+const themes = [
+  { value: 'vestige', label: 'Vestige', note: 'Dark or light' },
+  { value: 'endfield', label: 'Endfield', note: 'Dark, light or both' },
+];
+---
+
+<fieldset class="theme-picker">
+  <legend>Theme</legend>
+  {themes.map((t) => (
+    <label class="theme-picker__option">
+      <input type="radio" name="skin" value={t.value} />
+      <span class="theme-picker__label">{t.label}</span>
+      <span class="theme-picker__note">{t.note}</span>
+    </label>
+  ))}
+</fieldset>
+
+<script>
+  const html = document.documentElement;
+  const inputs = document.querySelectorAll<HTMLInputElement>('.theme-picker input[name="skin"]');
+  inputs.forEach((input) => {
+    input.checked = input.value === html.getAttribute('data-skin');
+    input.addEventListener('change', () => {
+      html.setAttribute('data-skin', input.value);
+      localStorage.setItem('skin', input.value);
+      // Vestige has no "both" mode; fall back to dark.
+      if (input.value === 'vestige' && html.getAttribute('data-theme') === 'both') {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  });
+</script>
+
+<style>
+  .theme-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
+    margin: var(--spacing-8) 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .theme-picker legend {
+    margin-bottom: var(--spacing-3);
+    color: var(--color-text-muted);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .theme-picker__option {
+    display: grid;
+    gap: var(--spacing-1);
+    min-width: 12rem;
+    padding: var(--spacing-3) var(--spacing-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+  .theme-picker__option:has(input:checked) { border-color: var(--color-border-accent); }
+  .theme-picker__option:has(input:focus-visible) { outline: 2px solid var(--color-border-accent); outline-offset: 2px; }
+  .theme-picker input { position: absolute; opacity: 0; pointer-events: none; }
+  .theme-picker__label { color: var(--color-text); font-weight: 500; }
+  .theme-picker__note { color: var(--color-text-muted); font-size: 0.85em; }
+</style>

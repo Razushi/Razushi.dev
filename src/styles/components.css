@@ -177,6 +177,14 @@ html[data-theme='light'] .theme-toggle__icon--moon {
   display: block;
 }
 
+/* Endfield adds a third mode, "both". The icon shows what the next click switches to:
+   dark -> sun (light), light -> half circle (both, Lucide "contrast"), both -> moon (dark). */
+.theme-toggle__icon--both { display: none; }
+html[data-skin='endfield'][data-theme='light'] .theme-toggle__icon--moon { display: none; }
+html[data-skin='endfield'][data-theme='light'] .theme-toggle__icon--both { display: block; }
+html[data-theme='both'] .theme-toggle__icon--sun { display: none; }
+html[data-theme='both'] .theme-toggle__icon--moon { display: block; }
+
 .site-footer {
   background: transparent;
   color: var(--color-text-secondary);
